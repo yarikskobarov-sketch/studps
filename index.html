@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudPS 2.0 — Развивающая приставка для детей с ОВЗ</title>
+  <style>
+    :root {
+      --bg: #f4fbf7;
+      --surface: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #064e3b;
+      --accent: #10b981;
+      --accent-mid: #34d399;
+      --accent-soft: #d1fae5;
+      --warm: #f59e0b;
+      --warm-soft: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d1e7dd;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(6, 78, 59, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(160deg, #ecfdf5 0%, #f8fafc 45%, #ecfdf5 100%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 52px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #10b981 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 36px 24px;
+      box-shadow: 0 18px 40px rgba(6, 78, 59, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+      top: -90px;
+      right: -70px;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ecfdf5;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #d1fae5;
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Key Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-value {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .feature {
+      background: #f8fdfb;
+      border: 1px solid #d1fae5;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .feature h3 {
+      font-size: 16px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Bar Charts (CSS) */
+    .chart-box {
+      background: #f8fdfb;
+      border: 1px solid #d1fae5;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .chart-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .bar-head span {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .bar-head strong {
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #064e3b);
+    }
+
+    .bar-fill.light {
+      background: linear-gradient(90deg, #6ee7b7, #10b981);
+    }
+
+    .bar-fill.warm {
+      background: linear-gradient(90deg, #fbbf24, #d97706);
+    }
+
+    .source-note {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 12px;
+    }
+
+    /* Games */
+    .games-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .game-pill {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #ecfdf5;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    td.highlight {
+      font-weight: 700;
+      color: var(--primary);
+      background: #f0fdf4;
+    }
+
+    tr.total-row td {
+      font-weight: 700;
+      background: #ecfdf5;
+      color: var(--primary-dark);
+      border-top: 2px solid #10b981;
+    }
+
+    /* Roadmap */
+    .roadmap-card {
+      background: linear-gradient(145deg, #064e3b, #0f766e);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .roadmap-step {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .roadmap-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .roadmap-card p {
+      font-size: 13.5px;
+      color: #d1fae5;
+    }
+
+    /* Achievements */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .award {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .award strong {
+      display: block;
+      font-size: 14.5px;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .award span {
+      font-size: 13px;
+      color: #78350f;
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .member {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .member strong {
+      display: block;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .member span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .member.need {
+      border: 1.5px dashed #10b981;
+      background: #f0fdf4;
+    }
+
+    .member.need strong {
+      color: var(--primary-dark);
+    }
+
+    /* Request / CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 16px 36px rgba(6, 78, 59, 0.22);
+    }
+
+    .cta-box h2 {
+      color: #ffffff;
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .cta-box .sub {
+      color: #d1fae5;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .requests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .req-item {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .req-item strong {
+      display: block;
+      font-size: 15px;
+      color: #fef3c7;
+      margin-bottom: 4px;
+    }
+
+    .req-item span {
+      font-size: 13.5px;
+      color: #ecfdf5;
+    }
+
+    .offer-banner {
+      background: rgba(255, 255, 255, 0.16);
+      border-left: 4px solid #fbbf24;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">ОГУ им. И.С. Тургенева • Фабрика стартапов 2026</div>
+      <h1>StudPS 2.0 — развивающая приставка для детей с ОВЗ</h1>
+      <p>
+        Автономный карманный тренажёр с сенсорным экраном 3,5″ в ударопрочном корпусе для детей 5–15 лет.
+        Без интернета, рекламы и всплывающих окон — авторские игры для развития памяти, логики, счёта и моторики, созданные совместно с педагогом-дефектологом.
+      </p>
+      <div class="hero-actions">
+        <a href="#request" class="btn btn-primary">Запрос и контакты</a>
+        <a href="#stats" class="btn btn-secondary">Статистика и экономика</a>
+      </div>
+    </header>
+
+    <!-- Key Metrics -->
+    <section class="metrics">
+      <div class="metric-card">
+        <div class="metric-value">6 000 ₽</div>
+        <div class="metric-label">Доступная цена устройства (себестоимость 3 000–3 500 ₽)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">0%</div>
+        <div class="metric-label">Рекламы, интернета и отвлекающих окон ОС</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">до 60 шт/мес</div>
+        <div class="metric-label">Сборка силами команды на базе лабораторий ОГУ</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">MVP готов</div>
+        <div class="metric-label">Прошла 1-я апробация с детьми и дефектологом</div>
+      </div>
+    </section>
+
+    <!-- Demand & Government Support -->
+    <section class="section" id="stats">
+      <div class="section-tag">Масштаб потребности и господдержка</div>
+      <h2>Растущий спрос при острой нехватке дефектологов</h2>
+      <p class="lead">
+        Детям с ЗПР, РАС и ТНР нужны ежедневные занятия, но на каждого специалиста сопровождения в РФ приходится в среднем по 2 ставки, а 2 900 ставок остаются вакантными. Государство системно увеличивает бюджет на реабилитацию.
+      </p>
+      <div class="grid-2">
+        <div class="chart-box">
+          <div class="chart-title">Потребность в РФ (дети с ОВЗ и инвалидностью)</div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Школьники с ОВЗ (+5% за год)</span><strong>1,03 млн</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Дети-инвалиды (+8,6% с 2023 г.)</span><strong>784 тыс.</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 76%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Дошкольники с ОВЗ</span><strong>517 тыс.</strong></div>
+            <div class="bar-track"><div class="bar-fill light" style="width: 50%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Дети-инвалиды в Орловской области</span><strong>3 024</strong></div>
+            <div class="bar-track"><div class="bar-fill warm" style="width: 18%;"></div></div>
+          </div>
+          <div class="source-note">Источники: Минпросвещения РФ (2025), Росстат / Правительство РФ (2025).</div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">Расходы государства на поддержку и реабилитацию</div>
+          <div class="bar-row">
+            <div class="bar-head"><span>«Доступная среда» (бюджет 2027, +40%)</span><strong>200 млрд ₽</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Выплаты по уходу (бюджет 2027)</span><strong>127 млрд ₽</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 64%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>ТСР через СФР (2025, факт)</span><strong>121,4 млрд ₽</strong></div>
+            <div class="bar-track"><div class="bar-fill light" style="width: 61%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>«Доступная среда» (2024, факт)</span><strong>116 млрд ₽</strong></div>
+            <div class="bar-track"><div class="bar-fill light" style="width: 58%;"></div></div>
+          </div>
+          <div class="source-note">Источники: Госдума РФ (дек. 2026), Годовой отчёт СФР за 2025 г.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Advantages -->
+    <section class="section" id="features">
+      <div class="section-tag">Продукт и инженерия</div>
+      <h2>Почему отдельная приставка лучше смартфона</h2>
+      <div class="grid-2">
+        <div class="feature">
+          <h3>Спокойный экран TFT 3,5″</h3>
+          <p>Не перегружает зрение и внимание излишней яркостью. Крупные сенсорные кнопки адаптированы для детей с нарушениями мелкой моторики.</p>
+        </div>
+        <div class="feature">
+          <h3>Безопасный PLA-корпус</h3>
+          <p>Прочный, нетоксичный, без острых углов. Утопленный разъём зарядки вынесен на заднюю панель — можно спокойно заниматься даже на проводе.</p>
+        </div>
+        <div class="feature">
+          <h3>Собственное ПО с нуля</h3>
+          <p>Полная независимость от иностранных библиотек и санкций. Минималистичный интерфейс создан по рекомендациям дефектолога — ничего лишнего.</p>
+        </div>
+        <div class="feature">
+          <h3>Платформа ESP32 (C++ / ООП)</h3>
+          <p>Двухъядерный контроллер и 4 МБ памяти. Гибкая архитектура позволяет быстро добавлять новые игры и переносить прошивку на другое железо.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <div class="section-tag">Игры-тренажёры в прототипе</div>
+        <div class="games-list">
+          <span class="game-pill">Змейка — координация и реакция</span>
+          <span class="game-pill">Найди пару — зрительная память</span>
+          <span class="game-pill">Последовательность — память на числа</span>
+          <span class="game-pill">Крестики-нолики — логика и планирование</span>
+          <span class="game-pill">Математика — устный счёт</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section">
+      <div class="section-tag">Сравнение с аналогами</div>
+      <h2>Комфорт для ребёнка и спокойствие для родителей</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Критерий</th>
+              <th>StudPS 2.0 (Мы)</th>
+              <th>Смартфон / планшет</th>
+              <th>Коррекционные комплексы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Цена для клиента</td>
+              <td class="highlight">6 000 ₽</td>
+              <td>от 10 000 ₽</td>
+              <td>200–480 тыс. ₽</td>
+            </tr>
+            <tr>
+              <td>Уведомления и переходы</td>
+              <td class="highlight">0% — закрытая среда</td>
+              <td>Всплывающие окна ОС, стресс</td>
+              <td>Нет</td>
+            </tr>
+            <tr>
+              <td>Прочность и безопасность</td>
+              <td class="highlight">Ударопрочный PLA без углов</td>
+              <td>Хрупкий стеклянный экран</td>
+              <td>Стационарное</td>
+            </tr>
+            <tr>
+              <td>Участие родителя</td>
+              <td class="highlight">Самостоятельные занятия</td>
+              <td>Нужен постоянный контроль</td>
+              <td>Только с педагогом</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Economics & Budget -->
+    <section class="section">
+      <div class="section-tag">Бизнес-модель и смета этапа</div>
+      <h2>Понятная экономика и бюджет пилотной партии</h2>
+      <p class="lead">
+        Три сегмента покупателей: семьи с детьми с ОВЗ (напрямую или при поддержке спонсоров), обычные семьи (развитие без смартфонов) и коррекционные центры / дефектологи (серийные заказы).
+      </p>
+
+      <div class="metrics" style="margin-bottom: 18px;">
+        <div class="metric-card">
+          <div class="metric-value">3 000–3 500 ₽</div>
+          <div class="metric-label">Себестоимость 1 устройства</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">42–50%</div>
+          <div class="metric-label">Валовая маржа (2 500–3 000 ₽)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">~40 шт.</div>
+          <div class="metric-label">Точка безубыточности</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">1,2 млн ₽</div>
+          <div class="metric-label">План на 12 мес. (200 шт. × 6 000 ₽)</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Статья сметы ближайшего этапа (2–3 месяца)</th>
+              <th>Расчёт</th>
+              <th>Сумма</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Комплектующие на пилотную партию</td>
+              <td>20 шт. × 3 500 ₽</td>
+              <td><strong>70 000 ₽</strong></td>
+            </tr>
+            <tr>
+              <td>Расходники на пайку, тесты и доработку корпусов</td>
+              <td>Резерв ~20% на пробы и ошибки</td>
+              <td><strong>15 000 ₽</strong></td>
+            </tr>
+            <tr>
+              <td>Методички, упаковка и выезды на апробацию</td>
+              <td>Печать инструкций, логистика</td>
+              <td><strong>15 000 ₽</strong></td>
+            </tr>
+            <tr>
+              <td>Итого бюджет этапа</td>
+              <td>Пилотная партия 20 устройств</td>
+              <td><strong>100 000 ₽</strong></td>
+            </tr>
+            <tr>
+              <td>Свои средства команды (уже вложено)</td>
+              <td>Закупка деталей на первые образцы</td>
+              <td><strong>−10 000 ₽</strong></td>
+            </tr>
+            <tr class="total-row">
+              <td>Запрос на финансирование (грант / спонсор)</td>
+              <td>Неденежный вклад команды учтён отдельно</td>
+              <td>90 000 ₽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section">
+      <div class="section-tag">План развития</div>
+      <h2>Дорожная карта на 3–6–12 месяцев</h2>
+      <div class="grid-3">
+        <div class="roadmap-card">
+          <div class="roadmap-step">3 месяца</div>
+          <h3>Пилотная партия</h3>
+          <p>Доработка специализированных игр с дефектологом, сборка 20 устройств и апробация в 1–2 центрах Орла.</p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-step">6 месяцев</div>
+          <h3>Сертификация и серия</h3>
+          <p>Обновление конструкции по итогам пилота, оформление сертификатов, подготовка к серийным поставкам.</p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-step">12 месяцев</div>
+          <h3>Масштабирование</h3>
+          <p>Выход на 200 устройств в год (~1,2 млн ₽ выручки), поставки в регионы ЦФО и партнёрства с фондами.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team & Achievements -->
+    <section class="section">
+      <div class="section-tag">Команда и достижения</div>
+      <h2>Студенты ОГУ им. И.С. Тургенева (группа 51ПГ)</h2>
+      <p class="lead">
+        Научный руководитель — Гревцева Анна Анатольевна. Проект поддерживается лабораториями ОГУ и консультациями преподавателей-практиков.
+      </p>
+
+      <div class="badges-grid" style="margin-bottom: 16px;">
+        <div class="award">
+          <strong>1 место • Кубок Орловской области</strong>
+          <span>Спортивное программирование (2026) и 1-й спортивный разряд</span>
+        </div>
+        <div class="award">
+          <strong>Сертификат «Обучение служением»</strong>
+          <span>Минобрнауки РФ и Добро.рф — опыт создания устройства АДК (PECS)</span>
+        </div>
+        <div class="award">
+          <strong>Диплом СПО с отличием</strong>
+          <span>Лидер команды — сетевое и системное администрирование</span>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        <div class="member">
+          <strong>Миронов Максим</strong>
+          <span>Глава проекта</span>
+        </div>
+        <div class="member">
+          <strong>Скобаров Ярослав</strong>
+          <span>Разработчик игровых модулей, спикер</span>
+        </div>
+        <div class="member">
+          <strong>Маров Владислав</strong>
+          <span>Инженер-схемотехник ESP32</span>
+        </div>
+        <div class="member">
+          <strong>Егоров Егор</strong>
+          <span>UX/UI и тестирование интерфейса</span>
+        </div>
+        <div class="member">
+          <strong>Дубровина Алиса</strong>
+          <span>Методист</span>
+        </div>
+        <div class="member">
+          <strong>Алешкин Илья</strong>
+          <span>3D-моделирование и сборка корпуса</span>
+        </div>
+        <div class="member need">
+          <strong>+ Ищем в проект</strong>
+          <span>Эксперта по сертификации и маркетингу</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request & Contacts -->
+    <section class="cta-box" id="request">
+      <h2>Цель на 3 месяца: 20 устройств и пилот в Орле</h2>
+      <p class="sub">
+        Сейчас прототипирование полностью оплачивается командой. Открыты к партнёрству с центрами, фондами и спонсорами.
+      </p>
+
+      <div class="requests-grid">
+        <div class="req-item">
+          <strong>01. Финансирование — 90 000 ₽</strong>
+          <span>Из 100 000 ₽ бюджета этапа на комплектующие, тесты и сборку пилотной партии 20 шт.</span>
+        </div>
+        <div class="req-item">
+          <strong>02. Пилотные площадки</strong>
+          <span>1–2 центра ОВЗ или коррекционные школы Орла для повторной апробации на 4 недели.</span>
+        </div>
+        <div class="req-item">
+          <strong>03. Экспертиза и выход в фонды</strong>
+          <span>Менторство по сертификации устройства и контакты социальных фондов / спонсоров.</span>
+        </div>
+      </div>
+
+      <div class="offer-banner">
+        <strong>Выгода для партнёра:</strong> центру — бесплатный пилот и передача тестовых приставок; спонсору — брендирование партии и прозрачный социальный отчёт.
+      </div>
+
+      <div class="contact-links">
+        <a href="tel:+79536106257" class="btn btn-primary">📞 +7 (953) 610-62-57 (Миронов Максим)</a>
+        <a href="mailto:skobarov@yandex.ru" class="btn btn-secondary">✉️ skobarov@yandex.ru</a>
+      </div>
+    </section>
+
+    <footer>
+      StudPS 2.0 • Развивающая платформа для детей с ОВЗ • ОГУ им. И.С. Тургенева • Орёл, 2026
+    </footer>
+  </div>
+</body>
+</html>
